@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CHRONO-M4 — Interactive 4-Layer Mechanical Study · bit.</title>
+  <meta name="description" content="One generated watch study split into four transparent RGBA layers and driven by scroll, pointer, and keyboard. Built with Nano Banana 3 and static HTML/CSS/JS." />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#assembly">Skip to interactive assembly</a>
+
+  <!-- Minimal top bar -->
+  <header class="topbar" role="banner">
+    <div class="topbar-inner">
+      <a class="brand" href="#hero" aria-label="bit. CHRONO-M4 Home">
+        <span class="bit-mark">bit<span class="bit-dot" aria-hidden="true"></span></span>
+        <span class="topbar-sep" aria-hidden="true">/</span>
+        <span class="mono topbar-code">CHRONO-M4</span>
+      </a>
+      <nav class="topnav" aria-label="Primary sections">
+        <a href="#assembly">Assembly</a>
+        <a href="#caliber">Caliber</a>
+        <a href="#method">Method</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- SECTION 1: CINEMATIC HERO -->
+    <section id="hero" class="hero" aria-label="CHRONO-M4 Overview">
+      <div class="hero-media" aria-hidden="true">
+        <picture>
+          <source srcset="./assets/hero_assembled.webp" type="image/webp" />
+          <img id="hero-img" src="./assets/hero_assembled.jpg" alt="" width="1344" height="756" decoding="async" fetchpriority="high" />
+        </picture>
+        <div class="hero-scrim"></div>
+      </div>
+
+      <div class="hero-content">
+        <p class="mono eyebrow">INTERACTIVE ENGINEERING STUDY · 001</p>
+        <h1 class="hero-title">CHRONO&#8209;M4</h1>
+        <p class="hero-sub">
+          Four transparent mechanical layers separated on scroll — built from Nano Banana 3 RGBA assets and pure static HTML, CSS, and JavaScript.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#assembly">Explore 4-layer assembly</a>
+          <a class="btn btn-ghost" href="#method">How it works</a>
+        </div>
+      </div>
+
+      <div class="scroll-cue mono" aria-hidden="true">
+        <span>SCROLL TO SEPARATE LAYERS</span>
+        <span class="scroll-line"></span>
+      </div>
+    </section>
+
+    <!-- SECTION 2: STICKY 4-LAYER EXPLODED ASSEMBLY -->
+    <section id="assembly" class="assembly-track" aria-labelledby="assembly-heading">
+      <div class="assembly-sticky">
+        <div class="assembly-grid">
+
+          <!-- Left column: Editorial header + Interactive controls -->
+          <div class="assembly-copy">
+            <p class="mono eyebrow">01 · FOUR TRANSPARENT PLANES</p>
+            <h2 id="assembly-heading" class="section-title">Scroll to separate the stack.</h2>
+            <p class="section-lead">
+              Each horological layer is an independent 8&#8209;bit RGBA image moving at its own Z&#8209;speed. Scrub manually, pick a layer, or press <kbd>X</kbd> to inspect the raw alpha channels.
+            </p>
+
+            <!-- Interactive Manual Scrubber -->
+            <div class="control-block">
+              <div class="control-row">
+                <label class="mono control-label" for="explode-range">SEPARATION</label>
+                <output id="explode-val" class="mono control-val" for="explode-range">0%</output>
+              </div>
+              <input id="explode-range" class="scrubber" type="range" min="0" max="100" value="0" aria-label="Layer separation percentage" />
+            </div>
+
+            <!-- Layer Selector Buttons -->
+            <div class="layer-tabs" role="tablist" aria-label="Watch assembly layers">
+              <button type="button" class="layer-tab is-active" role="tab" aria-selected="true" data-layer="all">
+                <span class="mono tab-num">ALL</span>
+                <span class="tab-name">Full Stack</span>
+              </button>
+              <button type="button" class="layer-tab" role="tab" aria-selected="false" data-layer="0">
+                <span class="mono tab-num">01</span>
+                <span class="tab-name">Sapphire Crystal</span>
+              </button>
+              <button type="button" class="layer-tab" role="tab" aria-selected="false" data-layer="1">
+                <span class="mono tab-num">02</span>
+                <span class="tab-name">Tri-Compax Dial</span>
+              </button>
+              <button type="button" class="layer-tab" role="tab" aria-selected="false" data-layer="2">
+                <span class="mono tab-num">03</span>
+                <span class="tab-name">Mechanical Caliber</span>
+              </button>
+              <button type="button" class="layer-tab" role="tab" aria-selected="false" data-layer="3">
+                <span class="mono tab-num">04</span>
+                <span class="tab-name">Titanium Caseback</span>
+              </button>
+            </div>
+
+            <!-- Live Layer Detail Readout -->
+            <div id="layer-readout" class="readout" aria-live="polite">
+              <div class="mono readout-kicker" id="readout-kicker">4 INDEPENDENT WEBP LAYERS · 135 KB TOTAL</div>
+              <p class="readout-text" id="readout-text">
+                Scroll or drag the slider to expand all four transparent planes along the vertical axis. Select any individual component to isolate it.
+              </p>
+            </div>
+
+            <!-- Alpha Proof Toggle -->
+            <div class="toggle-row">
+              <button type="button" id="alpha-toggle" class="btn btn-outline" aria-pressed="false">
+                <span class="toggle-dot" aria-hidden="true"></span>
+                Show Alpha Proof <span class="mono key-hint">X</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right column: Live 4-Layer Transparent Stage -->
+          <div class="stage-wrap">
+            <div id="watch-stage" class="watch-stage" data-alpha="false">
+              <div class="stage-hud mono" aria-hidden="true">
+                <span id="hud-mode">COMPOSITE VIEW</span>
+                <span id="hud-progress">Z-OFFSET 0%</span>
+              </div>
+
+              <div class="layers-stack" id="layers-stack">
+                <figure class="watch-layer" data-index="0" data-speed="1.15">
+                  <picture>
+                    <source srcset="./assets/layer_1_crystal.webp" type="image/webp" />
+                    <img src="./assets/layer_1_crystal.png" alt="Domed transparent sapphire watch crystal layer" width="469" height="280" />
+                  </picture>
+                  <figcaption class="layer-badge mono">01 · CRYSTAL · 43 KB</figcaption>
+                </figure>
+
+                <figure class="watch-layer" data-index="1" data-speed="0.45">
+                  <picture>
+                    <source srcset="./assets/layer_2_dial.webp" type="image/webp" />
+                    <img src="./assets/layer_2_dial.png" alt="Matte-black tri-compax chronograph dial with vermilion seconds hand" width="481" height="309" />
+                  </picture>
+                  <figcaption class="layer-badge mono">02 · DIAL · 26 KB</figcaption>
+                </figure>
+
+                <figure class="watch-layer" data-index="2" data-speed="-0.35">
+                  <picture>
+                    <source srcset="./assets/layer_3_caliber.webp" type="image/webp" />
+                    <img src="./assets/layer_3_caliber.png" alt="Exposed brass and brushed-steel mechanical chronograph caliber" width="422" height="277" />
+                  </picture>
+                  <figcaption class="layer-badge mono">03 · CALIBER · 40 KB</figcaption>
+                </figure>
+
+                <figure class="watch-layer" data-index="3" data-speed="-1.10">
+                  <picture>
+                    <source srcset="./assets/layer_4_caseback.webp" type="image/webp" />
+                    <img src="./assets/layer_4_caseback.png" alt="Brushed titanium circular watch caseback" width="477" height="283" />
+                  </picture>
+                  <figcaption class="layer-badge mono">04 · CASEBACK · 26 KB</figcaption>
+                </figure>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: MACRO CALIBER STUDY -->
+    <section id="caliber" class="caliber-section" aria-labelledby="caliber-heading">
+      <div class="caliber-inner">
+        <div class="caliber-header">
+          <p class="mono eyebrow">02 · MACRO INSPECTION</p>
+          <h2 id="caliber-heading" class="section-title">Inside the gear train.</h2>
+          <p class="section-lead">
+            Select any numbered marker on the macro photograph to inspect the visual elements rendered in this horological study.
+          </p>
+        </div>
+
+        <div class="caliber-stage">
+          <picture>
+            <source srcset="./assets/macro_caliber.webp" type="image/webp" />
+            <img id="caliber-img" src="./assets/macro_caliber.jpg" alt="Extreme macro photograph of interlocking brass gears, brushed stainless bridges, blued screws, and ruby bearings" width="1344" height="756" loading="lazy" />
+          </picture>
+
+          <!-- Interactive Accessible Pins -->
+          <button type="button" class="pin is-active" style="left: 28%; top: 24%;" data-pin="0" aria-label="Inspect blued bridge screws">1</button>
+          <button type="button" class="pin" style="left: 55%; top: 34%;" data-pin="1" aria-label="Inspect ruby jewel bearing">2</button>
+          <button type="button" class="pin" style="left: 72%; top: 58%;" data-pin="2" aria-label="Inspect brass gear train">3</button>
+          <button type="button" class="pin" style="left: 44%; top: 72%;" data-pin="3" aria-label="Inspect brushed steel bridge">4</button>
+        </div>
+
+        <div class="pin-panel" aria-live="polite">
+          <div class="mono pin-tag" id="pin-tag">01 · BLUED BRIDGE SCREWS</div>
+          <p class="pin-desc" id="pin-desc">Heat-blued slotted screws anchor the brushed upper bridge plates against the mainplate.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: HONEST METHOD & FOOTER -->
+    <section id="method" class="method-section" aria-labelledby="method-heading">
+      <div class="method-inner">
+        <div class="method-head">
+          <p class="mono eyebrow">03 · HOW THIS SITE WAS BUILT</p>
+          <h2 id="method-heading" class="section-title">No WebGL. No runtime API key. 445 KB of WebP.</h2>
+        </div>
+
+        <div class="method-grid">
+          <div class="method-item">
+            <div class="mono method-num">01 · ASSETS</div>
+            <h3>Three Nano Banana 3 renders</h3>
+            <p>One assembled hero shot, one vertical 4-layer transparent RGBA exploded view (split along its alpha gaps), and one caliber macro.</p>
+          </div>
+          <div class="method-item">
+            <div class="mono method-num">02 · MOTION</div>
+            <h3>Native DOM &amp; GPU transforms</h3>
+            <p>Each layer uses <code>translate3d</code> driven by scroll progress or the manual scrubber, with full <code>prefers-reduced-motion</code> support.</p>
+          </div>
+          <div class="method-item">
+            <div class="mono method-num">03 · REUSABLE</div>
+            <h3>Swap any product in 5 minutes</h3>
+            <p>Replace the images in <code>assets/</code> and edit the labels in <code>app.js</code>. Zero build tools or server dependencies required.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="bit-mark">bit<span class="bit-dot" aria-hidden="true"></span></span>
+        <span class="footer-tag">Technology worth knowing.</span>
+      </div>
+      <div class="mono footer-meta">
+        <span>CONCEPT STUDY · NOT A COMMERCIAL WATCH</span>
+        <span>KEYS: 1–4 LAYERS · X ALPHA PROOF</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
