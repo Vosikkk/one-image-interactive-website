@@ -2,6 +2,8 @@
 
 This playbook lets you reproduce the **CHRONO-M4** interactive scroll website — or swap in **your own product** — in under 20 minutes using Nano Banana 3 (or any RGBA-capable image generator) and static HTML/CSS/JS.
 
+> **Prefer video?** [Watch the 1:47 step-by-step walkthrough on YouTube](https://youtu.be/In9qy8_xQkg) showing the exact `Cmd+F` lines to edit (no web-dev background required).
+
 ---
 
 ## Step 1 — Generate Your 3 Core Visuals

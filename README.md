@@ -4,6 +4,7 @@
 > **Zero build tools. Zero runtime API keys. 445 KB across all 6 WebP images.**
 
 - **Live Demo:** [vosikkk.github.io/one-image-interactive-website](https://vosikkk.github.io/one-image-interactive-website/)
+- **1:47 Walkthrough Video (No Web-Dev Needed):** [Watch on YouTube](https://youtu.be/In9qy8_xQkg)
 - **Download Starter Kit (ZIP):** [one-image-interactive-website.zip (v1.0.0)](https://github.com/Vosikkk/one-image-interactive-website/releases/download/v1.0.0/one-image-interactive-website.zip)
 
 ## How It Works
